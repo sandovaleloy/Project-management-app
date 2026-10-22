@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📋 TaskFlow
 
-## Getting Started
+TaskFlow is a full-stack task management application built with Next.js, designed to organize projects and tasks through a modern and responsive web interface.
 
-First, run the development server:
+The application includes user authentication, project management, task organization and persistent data storage using PostgreSQL and Prisma.
+
+## 🚀 Features
+
+- User registration and authentication.
+- Project creation and management.
+- Task creation and organization within projects.
+- Task status management.
+- Interactive task management interface.
+- Persistent data storage.
+- Responsive design.
+- Protected application areas.
+
+## 🛠️ Technologies
+
+### Frontend
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+### Backend & Data
+
+- Next.js server-side functionality
+- PostgreSQL
+- Prisma ORM
+- JWT authentication
+
+### Tools
+
+- Git & GitHub
+- ESLint
+- Vercel
+
+## 🏗️ Architecture
+
+The project is organized using the Next.js App Router and separates the main application responsibilities into different directories.
+
+```text
+Project-management-app/
+├── app/
+├── components/
+├── lib/
+├── prisma/
+├── public/
+├── next.config.ts
+├── package.json
+└── tsconfig.json
+```
+
+### Main directories
+
+- `app/` — Application routes and pages.
+- `components/` — Reusable interface components.
+- `lib/` — Application logic and supporting utilities.
+- `prisma/` — Database schema and Prisma configuration.
+- `public/` — Static assets.
+
+## 🔐 Authentication
+
+The application implements user authentication using JWT-based authentication.
+
+Authenticated users can access the application's project and task management functionality.
+
+## 🗄️ Database
+
+TaskFlow uses PostgreSQL as its relational database and Prisma as the ORM.
+
+Prisma is used to define the database schema and interact with the application's data.
+
+## ⚙️ Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sandovaleloy/Project-management-app.git
+```
+
+Navigate to the project:
+
+```bash
+cd Project-management-app
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file and configure the required environment variables for the database and authentication.
+
+Run the Prisma migrations:
+
+```bash
+npx prisma migrate dev
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the application at:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📚 What I Learned
 
-## Learn More
+This project allowed me to strengthen my full-stack development skills by building an application that connects a modern frontend with backend logic, authentication and a relational database.
 
-To learn more about Next.js, take a look at the following resources:
+I practiced working with Next.js, TypeScript, Prisma and PostgreSQL while organizing application logic into reusable components and structured modules.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The project also helped me understand authentication flows, database relationships, CRUD operations and the organization of a full-stack application using the Next.js App Router.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 👨‍💻 Author
 
-## Deploy on Vercel
+**Eloy Sandoval**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+[GitHub](https://github.com/sandovaleloy)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Portfolio](https://portafolio-eloy-sandoval.netlify.app/)
