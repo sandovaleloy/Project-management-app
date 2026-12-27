@@ -16,6 +16,7 @@ import Link from "next/link";
 interface Task {
   id: string;
   title: string;
+  description: string | null;
   status: "TODO" | "IN_PROGRESS" | "DONE";
   priority: "LOW" | "MEDIUM" | "HIGH";
 }
@@ -28,6 +29,7 @@ export default function ProjectTasksPage() {
   const projectId = params.id as string;
   const [tasks, setTasks] = useState<Task[]>([]);
   const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [loading, setLoading] = useState(true);
 
   const [status, setStatus] = useState<StatusType>("TODO");
@@ -81,6 +83,7 @@ export default function ProjectTasksPage() {
         },
         body: JSON.stringify({
           title,
+          description,
           status,
           priority,
         }),
@@ -93,6 +96,7 @@ export default function ProjectTasksPage() {
       toast.success("Tarea creada");
 
       setTitle("");
+      setDescription("");
       setStatus("TODO");
       setPriority("MEDIUM");
       setIsModalOpen(false);
@@ -199,7 +203,7 @@ export default function ProjectTasksPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6">
       {/* HEADER */}
 
       <div
@@ -407,6 +411,29 @@ export default function ProjectTasksPage() {
                       transition
                     "
                   />
+
+                  <textarea
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Describe qué se debe hacer en esta tarea..."
+                    rows={4}
+                    className="
+                      border
+                      border-[#DDD6C7]
+                      bg-white
+                      text-[#1C231F]
+                      placeholder:text-[#9A9F97]
+                      p-3
+                      rounded-lg
+                      w-full
+                      outline-none
+                      focus:border-[#3B8763]
+                      focus:ring-2
+                      focus:ring-[#3B8763]/10
+                      transition
+                      resize-none
+                    "
+                  />
                 </div>
 
                 <div>
@@ -518,7 +545,7 @@ export default function ProjectTasksPage() {
           className="
             grid
             grid-cols-1
-            md:grid-cols-3
+            xl:grid-cols-3
             gap-4
             lg:gap-5
           "
@@ -731,7 +758,7 @@ function Column({ title, tasks, updateTaskStatus, deleteTask }: ColumnProps) {
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-3 ">
           {tasks.map((task) => (
             <DraggableTask key={task.id} task={task}>
               {(dragHandleProps) => (
@@ -774,16 +801,26 @@ function Column({ title, tasks, updateTaskStatus, deleteTask }: ColumnProps) {
                         ☰
                       </div>
 
-                      <h3
-                        className="
-                          font-medium
-                          break-words
-                          text-[#1C231F]
-                          leading-snug
-                        "
-                      >
-                        {task.title}
-                      </h3>
+                      <div className="min-w-0 flex-1">
+                        <h3
+                          className="
+                            font-medium
+                            break-words
+                            text-[#1C231F]
+                            leading-snug
+                          "
+                        >
+                          {task.title}
+                        </h3>
+
+                        {task.description && (
+                          <p className="text-sm text-[#6B746D] mt-2 leading-relaxed line-clamp-4">
+                            {task.description.length > 220
+                              ? `${task.description.slice(0, 220)}...`
+                              : task.description}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
                     <button
@@ -794,6 +831,7 @@ function Column({ title, tasks, updateTaskStatus, deleteTask }: ColumnProps) {
                         hover:text-[#A34E46]
                         transition-colors
                         shrink-0
+                        cursor-pointer
                       "
                     >
                       Eliminar

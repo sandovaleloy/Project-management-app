@@ -46,6 +46,7 @@ export async function POST(
     const task = await prisma.task.create({
   data: {
     title: body.title,
+    description: body.description || null,
     status: body.status as TaskStatus,
     priority: body.priority as TaskPriority,
     project: {
